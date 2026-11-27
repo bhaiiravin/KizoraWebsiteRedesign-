@@ -1,0 +1,513 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build your career with Kizora and be part of a team that's shaping the future with technology. Explore open roles in software development, cloud, AI/ML, and more." />
+  <meta name="keywords" content="software developer, cloud, AI, ML, AR/VR, DevOps, career, jobs, Kizora, Nagpur" />
+  <meta property="og:title" content="Career — Kizora" />
+  <meta property="og:description" content="Join Kizora. Explore careers in software, AI/ML, cloud, AR/VR and DevOps." />
+  <meta property="og:type" content="website" />
+  <title>Career — Kizora</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="../Navibar/style.css" />
+  <link rel="stylesheet" href="../Footer/footer.css" />
+  <link rel="stylesheet" href="Career.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<header class="nav-wrap">
+  <nav class="nav-capsule">
+    <a href="../kizora-homepage/home.html" class="nav-logo">
+      <img src="Image/KizoraLogoDark.webp"  alt="Kizora" class="logo-light" />
+      <img src="Image/KizoraLogoLight.webp" alt="Kizora" class="logo-dark"  />
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="../kizora-homepage/home.html">Home</a></li>
+      <li><a href="../kizora-homepage/home.html#about">About Us</a></li>
+      <li><a href="../Services/services.html">Services</a></li>
+      <li><a href="../Contactpage/contact.html">Contact Us</a></li>
+      <li><a href="Career.html" class="active">Career</a></li>
+      <li><a href="../EventGallery/EventGallery.html"> Event Gallery</a></li>
+    </ul>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span class="toggle-track">
+        <span class="toggle-thumb">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun"  viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19v2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19 12h2.5M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+      </span>
+    </button>
+
+    <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span class="hamburger-line line-top"></span>
+      <span class="hamburger-line line-middle"></span>
+      <span class="hamburger-line line-bottom"></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <div class="mobile-menu-container">
+    <ul class="mobile-nav-links">
+      <li style="--stagger-idx:1"><a href="../kizora-homepage/home.html">Home</a></li>
+      <li style="--stagger-idx:2"><a href="../kizora-homepage/home.html#about">About Us</a></li>
+      <li style="--stagger-idx:3"><a href="../Services/services.html">Services</a></li>
+      <li style="--stagger-idx:4"><a href="../Contactpage/contact.html">Contact Us</a></li>
+      <li style="--stagger-idx:5"><a href="Career.html" class="active">Career</a></li>
+      <li style="--stagger-idx:6"><a href="../EventGallery/EventGallery.html"> Event Gallery</a></li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO — Banner with background image
+═══════════════════════════════════════════ -->
+<section class="career-hero" id="career-hero">
+
+  <!-- LEFT ── headline -->
+  <div class="hero-left">
+    <span class="hero-eyebrow" aria-label="Join Our Team">
+      <!-- <svg class="eyebrow-squiggle" viewBox="0 0 28 14" fill="none"><path d="M2 7 Q7 1 12 7 Q17 13 22 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="24" y1="5" x2="27" y2="2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="24" y1="5" x2="26" y2="8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> -->
+       <!--<svg class="eyebrow-curve" viewBox="0 0 220 52" aria-hidden="true">
+       <defs><path id="career-eyebrow-curve" d="M14 38 Q104 10 194 31" /></defs>-->
+        <text><textPath href="#career-eyebrow-curve" startOffset="4%">Join Our Team</textPath></text>
+      </svg>
+    </span>
+    <h1 class="hero-title">CAREER</h1>
+    <p class="hero-subtitle">Build your career with Kizora and be part of a<br/>team that's shaping the future with technology.</p>
+  </div>
+
+  <!-- CENTER ── open roles carousel -->
+  <div class="hero-center">
+    <div class="roles-label">
+      <span class="roles-line"></span>
+      <span class="roles-label-text">OPEN ROLES</span>
+      <span class="roles-line"></span>
+    </div>
+
+    <div class="carousel-row">
+      <button class="c-btn c-btn--prev" id="carouselPrev" aria-label="Previous">&#8249;</button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+
+          <!-- Slide 1 -->
+          <div class="c-slide">
+            <div class="c-icon" aria-hidden="true" data-job-logo="Software Engineer - JAVA"></div>
+            <div class="c-info">
+              <p class="c-title">Software Engineer -JAVA</p>
+              <div class="c-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Nagpur </span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Full-time</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>3+ years</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="c-slide">
+            <div class="c-icon" aria-hidden="true" data-job-logo="Quality Analyst - Automation"></div>
+            <div class="c-info">
+              <p class="c-title"> Quality Analyst- Automation </p>
+              <div class="c-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Nagpur</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Full-time</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>6+ years</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="c-slide">
+            <div class="c-icon" aria-hidden="true" data-job-logo="Sales and Marketing Executive"></div>
+            <div class="c-info">
+              <p class="c-title"> Sales and Marketing Executive </p>
+              <div class="c-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Nagpur</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Full-time</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>0–2 years</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="c-slide">
+            <div class="c-icon" aria-hidden="true" data-job-logo="Python Developer"></div>
+            <div class="c-info">
+              <p class="c-title"> Python Developer </p>
+              <div class="c-meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Nagpur </span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Full-time</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>4+ years</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /track -->
+      </div>
+
+      <button class="c-btn c-btn--next" id="carouselNext" aria-label="Next">&#8250;</button>
+    </div>
+
+    <div class="carousel-dots" id="carouselDots">
+      <button class="c-dot active" data-idx="0" aria-label="Slide 1"></button>
+      <button class="c-dot"        data-idx="1" aria-label="Slide 2"></button>
+      <button class="c-dot"        data-idx="2" aria-label="Slide 3"></button>
+      <button class="c-dot"        data-idx="3" aria-label="Slide 4"></button>
+    </div>
+  </div>
+
+  <!-- RIGHT ── empty column (globe lives inside the BG image) -->
+  <div class="hero-right" aria-hidden="true"></div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     JOBS SECTION
+═══════════════════════════════════════════ -->
+<section class="jobs-section" id="open-roles">
+
+  <!-- ───── LEFT: Filters + Cards ───── -->
+  <div class="jobs-left">
+<!--
+     Filter pills 
+    <div class="filters-row">
+
+      <div class="fpill" id="fp-skills">
+        <button class="fpill-btn" id="fpb-skills" aria-expanded="false" aria-haspopup="listbox">
+          <span class="fpill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+          </span>
+          <span class="fpill-label" id="fpl-skills">Skills</span>
+          <svg class="fpill-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="fpill-menu" role="listbox">
+          <li role="option" data-val="all"      class="sel">All Skills</li>
+          <li role="option" data-val="frontend"     >Frontend</li>
+          <li role="option" data-val="backend"      >Backend</li>
+          <li role="option" data-val="cloud"        >Cloud</li>
+          <li role="option" data-val="ai-ml"        >AI / ML</li>
+          <li role="option" data-val="ar-vr"        >AR / VR</li>
+          <li role="option" data-val="devops"       >DevOps</li>
+        </ul>
+      </div>
+
+      <div class="fpill" id="fp-exp">
+        <button class="fpill-btn" id="fpb-exp" aria-expanded="false" aria-haspopup="listbox">
+          <span class="fpill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+          </span>
+          <span class="fpill-label" id="fpl-exp">Years of Experience</span>
+          <svg class="fpill-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="fpill-menu" role="listbox">
+          <li role="option" data-val="all" class="sel">All Levels</li>
+          <li role="option" data-val="0-2">0–2 years</li>
+          <li role="option" data-val="2-5">2–5 years</li>
+          <li role="option" data-val="5-8">5–8 years</li>
+          <li role="option" data-val="8+">8+ years</li>
+        </ul>
+      </div>
+
+    </div> /filters-row 
+-->
+    <!-- Job cards -->
+    <div class="job-list" id="jobList">
+
+      <article class="jcard" data-job-id="Software Engineer - JAVA" data-skills="frontend backend" data-exp="2-5">
+        <div class="jcard-icon" aria-hidden="true" data-job-logo="Software Engineer - JAVA"></div>
+        <div class="jcard-body">
+          <h2 class="jcard-title">Software Engineer -JAVA</h2>
+          <div class="jcard-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Nagpur, India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>3+ years</span>
+          </div>
+          <div class="jcard-exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> JAVA, Hibernate , MySQL , REST API , Agile Development , Configuration as Code (CaC) </div>
+        </div>
+        <a href="#apply" class="jcard-arrow" aria-label="Apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+
+      <article class="jcard" data-job-id="Quality Analyst- Automation" data-skills="QA" data-exp="5-8">
+        <div class="jcard-icon" aria-hidden="true" data-job-logo="Quality Analyst - Automation"></div>
+        <div class="jcard-body">
+          <h2 class="jcard-title">Quality Analyst- Automation</h2>
+          <div class="jcard-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Nagpur, India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>6+ years</span>
+          </div>
+          <div class="jcard-exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Automation Testing (Selenium) , Rest API automation, UI automation, Python </div>
+        </div>
+        <a href="#apply" class="jcard-arrow" aria-label="Apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+
+      <article class="jcard" data-job-id="Sales and Marketing Executive" data-skills="Sales and Marketing Executive" data-exp="2-5">
+        <div class="jcard-icon" aria-hidden="true" data-job-logo="Sales and Marketing Executive"></div>
+        <div class="jcard-body">
+          <h2 class="jcard-title"> Sales and Marketing Executive </h2>
+          <div class="jcard-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Nagpur, India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>0-2 years</span>
+          </div>
+          <div class="jcard-exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Sales & Business Development, Lead Generation, Client Relationship Management, Sales Presentations, Networking & Outreach, Sales Strategy, Communication & Presentation, Target Achievement</div>
+        </div>
+        <a href="#apply" class="jcard-arrow" aria-label="Apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+
+      <article class="jcard" data-job-id="Python Developer" data-skills="Python" data-exp="2-5">
+        <div class="jcard-icon" aria-hidden="true" data-job-logo="Python Developer"></div>
+        <div class="jcard-body">
+          <h2 class="jcard-title"> Python Developer </h2>
+          <div class="jcard-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Nagpur, India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg> 4+ years</span>
+          </div>
+          <div class="jcard-exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Python, Lambda functions, OOP, SQL/NoSQL, Cloud basics</div>
+        </div>
+        <a href="#apply" class="jcard-arrow" aria-label="Apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+<!--
+      <article class="jcard" data-job-id="devops-engineer" data-skills="devops cloud" data-exp="2-5">
+        <div class="jcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="jcard-body">
+          <h2 class="jcard-title">DevOps Engineer</h2>
+          <div class="jcard-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Pune, India</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Full-time</span>
+          </div>
+          <div class="jcard-exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>3–6 years</div>
+        </div>
+        <a href="#apply" class="jcard-arrow" aria-label="Apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </article>
+
+      <p class="no-results" id="noResults" hidden>No roles match your filters.</p>
+    -->
+    </div>
+  </div>
+
+  <!-- ───── RIGHT: Bot Panel ───── -->
+  
+  <div class="jobs-right">
+    <div class="bot-visual">
+      <div class="bot-message">
+        <div class="bot-background" aria-hidden="true"></div>
+        
+        <div class="bot-message-content">
+          <h3>Have a question about this role?</h3>
+          <p>Our AI assistant is here to help with your queries.</p>
+        </div>
+      </div>
+
+    <!-- Question bubble -->
+    <!-- <div class="bot-bubble"> -->
+
+    <!-- <div class="bot-bubble-question-icon">
+        ?
+    </div> -->
+
+    <!-- <div class="bot-bubble-content">
+
+        <h3>
+            Have a question<br>
+            about this role?
+        </h3>
+
+        <p>
+            Our AI assistant is here to help<br>
+            with your queries.
+        </p>
+
+    </div> -->
+<!--
+    <span class="bubble-orbit"></span>
+
+<span class="bubble-ray ray-1"></span>
+<span class="bubble-ray ray-2"></span>
+<span class="bubble-ray ray-3"></span>
+-->
+
+<!-- </div> -->
+
+    <!-- Robot image (theme-aware) -->
+    <div class="bot-img-wrap">
+      <img class="bot-img kizora-bot bot-img--dark"  src="Image/Robot.png"  alt="Kizora AI Bot" />
+      <img class="bot-img kizora-bot bot-img--light" src="Image/Robot.png" alt="Kizora AI Bot" />
+    </div>
+
+    </div><!-- /bot-visual -->
+
+    <!-- CTA -->
+    <button type="button" class="bot-cta" id="botCta" aria-haspopup="dialog" aria-controls="careerBotModal" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      Chat with Kizora Bot
+    </button>
+
+  </div><!-- /jobs-right -->
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<!-- Reusable job-details dialog; populated from the selected job card in Career.js. -->
+<section class="kizora-career-bot" id="careerBotModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="careerBotTitle">
+  <div class="kizora-career-bot__backdrop" aria-hidden="true"></div>
+  <article class="kizora-career-bot__panel" tabindex="-1">
+    <header class="kizora-career-bot__header">
+      <div class="kizora-career-bot__identity">
+        <div class="kizora-career-bot__robot"><img src="Image/Robot.png" alt="Kizora recruitment assistant"></div>
+        <div><p class="kizora-career-bot__eyebrow">Kizora Careers</p><h2 id="careerBotTitle">Application assistant</h2></div>
+      </div>
+      <button class="kizora-career-bot__close" type="button" aria-label="Close application assistant" data-career-bot-close>&times;</button>
+    </header>
+    <div class="kizora-career-bot__progress" aria-live="polite" hidden><span>YOUR APPLICATION</span><strong></strong><i><b></b></i></div>
+    <div class="kizora-career-bot__content" aria-live="polite"></div>
+    <div class="kizora-career-bot__leave" hidden role="alertdialog" aria-label="Leave application confirmation">
+      <p>Are you sure you want to leave?<br><span>Your application progress will be lost.</span></p>
+      <div><button type="button" data-career-bot-continue>Continue Application</button><button type="button" data-career-bot-leave>Leave</button></div>
+    </div>
+  </article>
+</section>
+
+<section class="job-modal" id="jobDetailsModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="jobModalTitle">
+  <div class="job-modal__backdrop" data-job-modal-close></div>
+  <article class="job-modal__dialog" tabindex="-1">
+    <header class="job-modal__header">
+      <div class="job-modal__identity">
+        <div class="job-modal__icon" id="jobModalIcon" aria-hidden="true"></div>
+        <div>
+          <h2 id="jobModalTitle">Job details</h2>
+          <div class="job-modal__meta" aria-label="Job summary">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="jobModalLocation"></span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span id="jobModalType"></span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span id="jobModalExperience"></span></span>
+          </div>
+        </div>
+      </div>
+      <button class="job-modal__close" type="button" aria-label="Close job details" data-job-modal-close>&times;</button>
+    </header>
+
+    <div class="job-modal__details">
+      <div class="job-modal__columns">
+        <section class="job-modal__section job-modal__responsibilities">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg>Responsibilities</h3>
+          <ul id="jobModalResponsibilities"></ul>
+        </section>
+        <section class="job-modal__section job-modal__requirements">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h6"/></svg>Requirements</h3>
+          <ul class="job-modal__skill-list job-modal__requirements--chips" id="jobModalRequirements"></ul>
+        </section>
+      </div>
+      <section class="job-modal__section job-modal__skills">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.2 2.2-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56v.1h-3.12v-.1a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-2.2-2.2.06-.06A1.7 1.7 0 0 0 6.74 15a1.7 1.7 0 0 0-1.56-1.03h-.1v-3.12h.1A1.7 1.7 0 0 0 6.74 9.8a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.2-2.2.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.56v-.1h3.12v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.2 2.2-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.1v3.12h-.1A1.7 1.7 0 0 0 19.4 15Z"/></svg>Skills Set</h3>
+        <div class="job-modal__skill-list" id="jobModalSkills"></div>
+      </section>
+    </div>
+
+    <footer class="job-modal__actions">
+      <a class="job-modal__apply" id="jobModalApply" href="mailto:careers@kizora.com">Apply Now <span aria-hidden="true">&rarr;</span></a>
+      <button class="job-modal__dismiss" type="button" data-job-modal-close>Close</button>
+    </footer>
+  </article>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-orbit orbit-1"></div>
+  <div class="footer-orbit orbit-2"></div>
+  <div class="footer-orb"></div>
+
+  <div class="footer-main">
+    <div class="footer-intro">
+      <div class="footer-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-diamond">&#9670;</span>
+        <span>LET'S BUILD WHAT'S NEXT</span>
+      </div>
+      <h2 class="footer-kizora">Ideas into <em>impact.</em></h2>
+      <div class="footer-message">
+        <p>We combine technology, creativity, and AI to build solutions that move businesses forward.</p>
+      </div>
+      <span class="footer-accent" aria-hidden="true"></span>
+    </div>
+
+    <div class="footer-contact">
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <div><span class="contact-title">OUR OFFICE</span><p>Kizora IT Services Pvt. Ltd.</p><p>Plot No. 12, Hill Top, First Floor, Ambazari, Nagpur, (India) 440033</p></div>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <div><span class="contact-title">EMAIL US</span><p>info@kizora.com</p></div>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M6.5 3.5 9 3l2 5-2 2c1 2 2 3 4 4l2-2 5 2 .5 2.5c.2 1.2-.7 2.3-1.9 2.4C11 19.5 4.5 13 4.1 5.4 4 4.2 5.3 3.7 6.5 3.5z"/></svg></div>
+        <div><span class="contact-title">CALL US</span><p>+91 8080466754</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-brand-strip">
+    <div class="footer-brand">
+      <div class="k-logo">
+        <img class="logo-dark"  src="Image/KizoraLogoLight.webp" alt="Kizora" />
+        <img class="logo-light" src="Image/KizoraLogoDark.webp"  alt="Kizora" />
+      </div>
+      <div class="brand-divider"></div>
+      <div class="brand-tagline">
+        <span>Technology that</span>
+        <strong>moves business forward.</strong>
+        <i></i>
+      </div>
+    </div>
+    <div class="footer-values">
+      <a href="#">INNOVATE</a><a href="#">TRANSFORM</a><a href="#">ELEVATE</a>
+    </div>
+    <div class="footer-social">
+      <span>Follow us</span>
+      <a href="https://www.linkedin.com/company/kizora-software-private-limited" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
+      <a href="https://www.facebook.com/kizorasoftware/" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&#169; 2026 Kizora IT Services Pvt. Ltd. All rights reserved.</p>
+    <div class="footer-bottom-decoration"><span></span><i>&#10022;</i><span></span></div>
+    <div class="footer-legal-links">
+      <a href="../PrivacyPolicy/privacy.html">Privacy Policy</a>
+      <span class="legal-separator">|</span>
+      <a href="../Terms Of Services/terms.html">Terms of Services</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+  <img class="scroll-icon dark-scroll-icon"  src="Image/dark.webp"  alt="" />
+  <img class="scroll-icon light-scroll-icon" src="Image/light.webp" alt="" />
+</button>
+
+<script src="../Navibar/script.js"></script>
+<script src="../shared/job-logos.js"></script>
+<script>window.KizoraJobLogos?.initialiseJobLogos();</script>
+<script src="Career.js"></script>
+</body>
+</html>

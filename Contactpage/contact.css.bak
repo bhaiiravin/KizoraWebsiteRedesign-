@@ -1,0 +1,727 @@
+/* ============================================================
+   Kizora – Contact Page  |  Responsive device-mockup layout
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   0. Tokens & Reset
+   ---------------------------------------------------------- */
+:root {
+  --dark:                #0f0c0a;
+  --amber:               #ffb13c;
+  --rust:                #c2410c;
+  --hover-accent:        #ff8a24;
+  --transition:          .25s ease;
+  --nav-glass-bg:        rgba(20, 15, 12, .74);
+  --nav-glass-border:    rgba(255, 214, 157, .22);
+  --nav-text:            #f7ede4;
+
+  /* Contact-specific tokens */
+  --contact-ink:         #0d0b0a;
+  --contact-panel:       #151210;
+  --contact-bezel:       #1c1917;
+  --contact-text:        #ffffff;
+  --contact-muted:       #a89d92;
+  --contact-accent:      #ff5a00;
+  --contact-accent-soft: rgba(255, 90, 0, 0.18);
+  --contact-border:      rgba(203, 190, 176, 0.48);
+
+  /* Layout */
+  --nav-height:          76px;   /* approximate fixed-nav height at all sizes */
+}
+
+html[data-theme='light'] {
+  --nav-glass-bg:     rgba(255, 253, 249, .78);
+  --nav-glass-border: rgba(91, 62, 37, .16);
+  --nav-text:         #33251c;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--contact-ink);
+  color: var(--contact-text);
+  font-family: 'Roboto Condensed', sans-serif;
+}
+
+
+/* ----------------------------------------------------------
+   1. Hero section wrapper
+   ---------------------------------------------------------- */
+.contact-hero-v2 {
+  position:  relative;
+  isolation: isolate;
+  /* allow the section to grow with content on any screen */
+  min-height: 100dvh;
+  /* top padding = nav height + comfortable breathing room */
+  padding-top:    calc(var(--nav-height) + clamp(36px, 4vw, 60px));
+  padding-bottom: clamp(56px, 7vw, 100px);
+  padding-inline: clamp(20px, 4vw, 60px);
+  background: var(--contact-ink);
+  overflow-x: hidden;
+}
+
+
+/* ----------------------------------------------------------
+   2. Background images
+   ---------------------------------------------------------- */
+.contact-hero-v2-bg,
+.contact-hero-v2-img,
+.contact-hero-v2-scrim { position: absolute; inset: 0; }
+
+.contact-hero-v2-bg  { z-index: 0; overflow: hidden; }
+.contact-hero-v2-img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+.contact-bg-dark  { opacity: 1; visibility: visible; }
+.contact-bg-light { opacity: 0; visibility: hidden; }
+.contact-hero-v2-scrim {
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(8,6,5,.38),
+    rgba(8,6,5,.14) 42%,
+    rgba(8,6,5,.52));
+}
+
+
+/* ----------------------------------------------------------
+   3. Inner content container (positions above background)
+   ---------------------------------------------------------- */
+.contact-section-heading,
+.device-stage,
+.contact-cards-mobile {
+  position: relative;
+  z-index: 2;
+  width: min(1400px, 100%);
+  margin-inline: auto;
+}
+
+
+/* ----------------------------------------------------------
+   4. Heading
+   ---------------------------------------------------------- */
+.contact-section-heading {
+  margin-bottom: clamp(24px, 3.5vw, 48px);
+}
+
+.contact-page-heading {
+  margin: 0;
+  color: var(--contact-text);
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 3px 12px rgba(0,0,0,.55);
+}
+
+.accent-orange { color: #c9793a; }
+
+.contact-heading-line {
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: #c9793a;
+  box-shadow: 0 0 12px rgba(255,90,0,.5);
+}
+
+
+/* ----------------------------------------------------------
+   5. Device stage – the two-column grid holding phone + laptop
+   ---------------------------------------------------------- */
+/*
+ * Visual order:  phone (narrow LEFT)  |  laptop (wide RIGHT)
+ * DOM order:     .laptop-frame first, .phone-frame second
+ *
+ * The CSS `order` property re-sequences visual placement within the grid
+ * without touching the DOM. This is more reliable than explicit grid-column
+ * placement across all browsers.
+ *
+ *   order: 1  → placed into column 1 (narrow, left)   = phone  ✓
+ *   order: 2  → placed into column 2 (wide,   right)  = laptop ✓
+ */
+.device-stage {
+  display: grid;
+  /* Narrow phone column left | wide laptop column right */
+  grid-template-columns: clamp(200px, 22vw, 300px) minmax(0, 1fr);
+  grid-template-rows: auto;
+  /* center: both devices appear at the same vertical level side-by-side */
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+}
+
+.phone-frame  { order: 1; }   /* → left column  (narrow) */
+.laptop-frame { order: 2; }   /* → right column (wide)   */
+
+
+/* ----------------------------------------------------------
+   6. Laptop mockup
+   ---------------------------------------------------------- */
+.laptop-frame {
+  position: relative;
+  min-width: 0;
+  width: 100%;          /* fill the grid column – never overflow it */
+  max-width: 860px;     /* cap on very large screens               */
+  justify-self: start;
+}
+
+/* Bezel (top part of lid) */
+.laptop-screen-bezel {
+  position: relative;
+  padding: clamp(7px, .9vw, 12px) clamp(7px, .9vw, 12px) clamp(9px, 1.1vw, 14px);
+  border: 3px solid var(--contact-border);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--contact-bezel);
+  box-shadow: 0 28px 72px rgba(0,0,0,.72);
+}
+
+/* Camera notch */
+.laptop-notch {
+  position: absolute;
+  z-index: 3;
+  top: 5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.08);
+  transform: translateX(-50%);
+}
+
+/* Screen area */
+.laptop-screen {
+  position: relative;
+  /*
+   * Minimum 480px: the full contact form (heading + all fields + CAPTCHA
+   * + submit button) needs ~475px. Setting 480px prevents mid-form clipping
+   * and stops the Turnstile auto-focus from scrolling the Name field out of view.
+   */
+  height: clamp(480px, 40vw, 560px);
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--contact-ink);
+  box-shadow: inset 0 0 28px rgba(0,0,0,.85);
+}
+
+/* Hinge / base */
+.laptop-base {
+  position: relative;
+  height: clamp(9px, 1vw, 14px);
+  margin: 0 -18px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #4a4643, #2a2725 60%, #1a1816);
+  box-shadow: 0 12px 26px rgba(0,0,0,.55);
+}
+.laptop-base::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 80px;
+  height: 4px;
+  border-radius: 0 0 7px 7px;
+  background: #12100e;
+  content: '';
+  transform: translateX(-50%);
+}
+
+
+/* ----------------------------------------------------------
+   7. Phone mockup
+   ---------------------------------------------------------- */
+.phone-frame {
+  position: relative;
+  min-width: 0;
+  width: 100%;            /* fill the narrow grid column */
+  max-width: 280px;
+  justify-self: end;      /* right-align within its column, toward laptop */
+  z-index: 2;
+}
+
+.phone-bezel {
+  position: relative;
+  padding: 9px;
+  border: 3px solid var(--contact-border);
+  border-radius: 32px;
+  background: #1a1715;
+  box-shadow: -12px 24px 56px rgba(0,0,0,.70);
+}
+
+.phone-notch {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  left: 50%;
+  width: 44px;
+  height: 12px;
+  border-radius: 0 0 10px 10px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.phone-screen {
+  /* height should be proportional to the phone width, not absolute viewport */
+  height: clamp(360px, 32vw, 480px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--contact-ink);
+  box-shadow: inset 0 0 18px rgba(0,0,0,.85);
+}
+
+
+/* ----------------------------------------------------------
+   8. Shared screen inner helpers
+   ---------------------------------------------------------- */
+.screen-dot-pattern {
+  position: absolute;
+  z-index: 1;
+  top: 0; right: 0;
+  width: 160px; height: 160px;
+  border-radius: 0 0 0 100%;
+  background-image: radial-gradient(var(--contact-accent) 1.3px, transparent 1.3px);
+  background-size: 13px 13px;
+  opacity: .22;
+  pointer-events: none;
+}
+
+.screen-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(16px, 2vw, 26px);
+  scrollbar-color: rgba(255,90,0,.55) transparent;
+  scrollbar-width: thin;
+}
+
+.laptop-frame .screen-content {
+  padding-inline: clamp(18px, 2.5vw, 36px);
+}
+
+.phone-frame .screen-content {
+  padding: 22px 15px 16px;
+}
+
+
+/* ----------------------------------------------------------
+   9. Card shells (transparent inside the screens)
+   ---------------------------------------------------------- */
+.contact-form-card,
+.contact-info-card {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+/* ----------------------------------------------------------
+   10. Card heading row
+   ---------------------------------------------------------- */
+.contact-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.contact-card-heading h3 {
+  margin: 0;
+  color: var(--contact-text);
+  font-size: clamp(.9rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+}
+
+.contact-card-icon {
+  display: grid;
+  width: 30px; height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255,90,0,.42);
+  border-radius: 8px;
+  background: var(--contact-accent-soft);
+  color: var(--contact-accent);
+}
+
+.contact-card-icon svg { width: 15px; height: 15px; }
+
+
+/* ----------------------------------------------------------
+   11. Contact form
+   ---------------------------------------------------------- */
+.contact-form {
+  display: grid;
+  width: 100%;
+  gap: clamp(7px, .9vw, 11px);
+}
+
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-field > span,
+.form-field legend {
+  padding: 0;
+  color: var(--contact-text);
+  font-size: .82rem;
+  font-weight: 500;
+}
+
+.form-field input:not([type='radio']),
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 6px;
+  outline: none;
+  background: #151210;
+  color: var(--contact-text);
+  font: inherit;
+  font-size: .84rem;
+  line-height: 1.25;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.form-field textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: #746c65; }
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--contact-accent);
+  background: #1c1815;
+}
+
+.subject-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.subject-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--contact-muted);
+  font-size: .80rem;
+  cursor: pointer;
+}
+
+.subject-options input { accent-color: var(--contact-accent); }
+
+
+/* ----------------------------------------------------------
+   12. CAPTCHA wrapper
+   ---------------------------------------------------------- */
+.captcha-wrapper {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  /* If the widget exceeds the column, clip-scroll rather than break layout */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.captcha-wrapper > div {
+  max-width: 100%;
+}
+
+/* Cloudflare Turnstile renders at 300px min; scale it down on narrow screens */
+@media (max-width: 340px) {
+  .captcha-wrapper iframe {
+    transform-origin: left top;
+    transform: scale(0.85);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   13. Submit button
+   ---------------------------------------------------------- */
+.contact-submit {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff5a00, #d94800);
+  box-shadow: 0 4px 14px rgba(255,90,0,.35);
+  color: #fff;
+  cursor: pointer;
+  font: 600 .84rem 'Roboto Condensed', sans-serif;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.contact-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(255,90,0,.48);
+}
+
+.contact-submit:disabled { cursor: wait; opacity: .8; }
+.contact-submit svg { width: 14px; height: 14px; }
+
+
+/* ----------------------------------------------------------
+   14. Phone card content
+   ---------------------------------------------------------- */
+.phone-logo-wrap {
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+.phone-logo {
+  display: none;
+  width: 44px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.phone-logo.logo-dark { display: block; }
+
+.phone-frame .contact-card-icon-light {
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+.contact-info-sub {
+  margin: 0;
+  color: var(--contact-muted);
+  font-size: .76rem;
+  line-height: 1.45;
+}
+
+.contact-method-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.contact-method-icon {
+  display: grid;
+  width: 30px; height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--contact-accent);
+  color: #fff;
+  box-shadow: 0 2px 7px rgba(255,90,0,.35);
+}
+
+.contact-method-icon svg { width: 13px; height: 13px; }
+.contact-method-label   { display: block; color: var(--contact-text); font-size: .77rem; font-weight: 600; }
+.contact-method-value   { display: block; overflow-wrap: anywhere; color: var(--contact-muted); font-size: .70rem; line-height: 1.35; }
+
+
+/* ----------------------------------------------------------
+   15. Mobile fallback cards (hidden on desktop)
+   ---------------------------------------------------------- */
+.contact-cards-mobile { display: none; }
+
+
+/* ----------------------------------------------------------
+   16. Scroll-to-top button
+   ---------------------------------------------------------- */
+.scroll-to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  z-index: 20;
+  display: grid;
+  width: 46px; height: 46px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(255,177,60,.5);
+  border-radius: 50%;
+  background: rgba(20,14,10,.86);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.scroll-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.scroll-icon        { position: absolute; width: 20px; height: 20px; object-fit: contain; }
+.light-scroll-icon  { display: none; }
+
+
+/* ----------------------------------------------------------
+   17. Light theme overrides
+   ---------------------------------------------------------- */
+html[data-theme='light'] .contact-hero-v2             { background: #f6f0e8; }
+html[data-theme='light'] .contact-bg-dark             { opacity: 0; visibility: hidden; }
+html[data-theme='light'] .contact-bg-light            { opacity: 1; visibility: visible; }
+html[data-theme='light'] .contact-hero-v2-scrim       { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.04) 42%, rgba(255,255,255,.32)); }
+html[data-theme='light'] .contact-page-heading        { color: #261a13; text-shadow: none; }
+
+html[data-theme='light'] .laptop-screen-bezel,
+html[data-theme='light'] .phone-bezel                 { border-color: rgba(70,55,43,.3); background: #77726d; box-shadow: 0 22px 52px rgba(66,46,30,.2); }
+html[data-theme='light'] .laptop-screen,
+html[data-theme='light'] .phone-screen                { background: #fffdf9; box-shadow: inset 0 0 16px rgba(63,42,25,.08); }
+html[data-theme='light'] .laptop-base                 { background: linear-gradient(180deg, #817b76, #56514e); }
+html[data-theme='light'] .laptop-base::after          { background: #393431; }
+
+html[data-theme='light'] .screen-content h3,
+html[data-theme='light'] .form-field > span,
+html[data-theme='light'] .form-field legend,
+html[data-theme='light'] .contact-method-label        { color: #2b211b; }
+
+html[data-theme='light'] .form-field input:not([type='radio']),
+html[data-theme='light'] .form-field textarea         { border-color: rgba(70,50,35,.18); background: #fff; color: #2b211b; }
+html[data-theme='light'] .form-field input:focus,
+html[data-theme='light'] .form-field textarea:focus   { background: #fff; }
+
+html[data-theme='light'] .subject-options label,
+html[data-theme='light'] .contact-info-sub,
+html[data-theme='light'] .contact-method-value        { color: #6c5d53; }
+
+html[data-theme='light'] .phone-logo.logo-dark  { display: none; }
+html[data-theme='light'] .phone-logo.logo-light { display: block; }
+html[data-theme='light'] .dark-scroll-icon      { display: none; }
+html[data-theme='light'] .light-scroll-icon     { display: block; }
+
+
+/* ----------------------------------------------------------
+   18. Responsive – Tablet  (≤ 1023px)
+      Both devices scale down; layout stays side-by-side until
+      they can no longer fit comfortably.
+   ---------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .contact-hero-v2 {
+    padding-top: calc(var(--nav-height) + 32px);
+    padding-bottom: 60px;
+  }
+
+  .device-stage {
+    grid-template-columns: clamp(160px, 28vw, 240px) minmax(0, 1fr);
+    gap: clamp(14px, 2.5vw, 32px);
+  }
+
+  .laptop-screen  { height: clamp(360px, 48vw, 480px); }
+  .phone-screen   { height: clamp(340px, 45vw, 460px); }
+  .phone-frame    { max-width: 240px; }
+}
+
+
+/* ----------------------------------------------------------
+   19. Responsive – Small tablet / large phone (≤ 767px)
+      Stack devices vertically; show phone info below form.
+   ---------------------------------------------------------- */
+@media (max-width: 767px) {
+  .contact-hero-v2 {
+    padding-top:    calc(var(--nav-height) + 24px);
+    padding-bottom: 48px;
+    padding-inline: 16px;
+    min-height: 0;       /* allow natural height on mobile */
+    overflow-x: hidden;
+  }
+
+  .contact-section-heading { margin-bottom: 28px; }
+  .contact-page-heading    { font-size: clamp(2.2rem, 10vw, 3rem); }
+
+  /* Hide the device mockup composition on mobile */
+  .device-stage { display: none; }
+
+  /* Show the plain stacked cards instead */
+  .contact-cards-mobile {
+    display: grid;
+    gap: 18px;
+    width: min(100%, 520px);
+  }
+
+  .contact-cards-mobile .contact-form-card,
+  .contact-cards-mobile .contact-info-card {
+    padding: 20px;
+    border: 1px solid rgba(255,218,180,.16);
+    border-radius: 18px;
+    background: rgba(17,12,9,.82);
+    box-shadow: 0 14px 32px rgba(0,0,0,.24);
+  }
+
+  .contact-cards-mobile .contact-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-cards-mobile .captcha-wrapper { overflow-x: auto; }
+
+  .scroll-to-top { right: 14px; bottom: 14px; }
+
+  html[data-theme='light'] .contact-cards-mobile .contact-form-card,
+  html[data-theme='light'] .contact-cards-mobile .contact-info-card {
+    border-color: rgba(95,63,37,.16);
+    background: rgba(255,253,249,.86);
+    box-shadow: 0 12px 25px rgba(83,55,35,.1);
+  }
+}
+
+
+/* ----------------------------------------------------------
+   20. Responsive – Small mobile (≤ 380px)
+   ---------------------------------------------------------- */
+@media (max-width: 380px) {
+  .contact-cards-mobile .contact-form-card,
+  .contact-cards-mobile .contact-info-card { padding: 16px; }
+  .contact-method-value { font-size: .68rem; }
+}
+
+
+/* ----------------------------------------------------------
+   21. Large desktop (≥ 1440px) – keep composition centred
+   ---------------------------------------------------------- */
+@media (min-width: 1440px) {
+  .device-stage {
+    grid-template-columns: clamp(220px, 18vw, 280px) minmax(0, 1fr);
+    gap: clamp(36px, 3.5vw, 56px);
+  }
+
+  .laptop-screen { height: clamp(440px, 34vw, 520px); }
+  .phone-screen  { height: clamp(400px, 30vw, 480px); }
+}
+
+
+/* ----------------------------------------------------------
+   22. Extra-large (≥ 1920px) – prevent excessive stretching
+   ---------------------------------------------------------- */
+@media (min-width: 1920px) {
+  .contact-hero-v2 {
+    padding-inline: max(60px, calc((100vw - 1400px) / 2));
+  }
+
+  .laptop-screen { height: 500px; }
+  .phone-screen  { height: 460px; }
+}

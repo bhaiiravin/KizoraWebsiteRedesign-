@@ -1,0 +1,84 @@
+/* ==========================================================
+   Scroll to Top 
+========================================================== */
+
+
+.scroll-to-top {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+
+    width: 72px;
+    height: 72px;
+
+    cursor: pointer;
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s ease;
+}
+
+
+/* Images */
+.scroll-icon {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+html[data-theme="dark"] .dark-scroll-icon {
+    display: block;
+}
+
+html[data-theme="dark"] .light-scroll-icon {
+    display: none;
+}
+
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+html[data-theme="light"] .dark-scroll-icon {
+    display: none;
+}
+
+html[data-theme="light"] .light-scroll-icon {
+    display: block;
+}
+
+
+/* =========================================
+   SHOW AFTER SCROLLING
+========================================= */
+
+.scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.scroll-to-top:hover .scroll-icon {
+    transform: scale(1.06);
+}
+

@@ -1,0 +1,60 @@
+<header>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+</header>
+<body>
+<!-- ============ NAVIGATION ============ -->
+<header class="nav-wrap">
+  <nav class="nav-capsule">
+    <a href="#" class="nav-logo">
+      <img src="image/KizoraLogoDark.webp" alt="Kizora" class="logo-light" />
+      <img src="image/KizoraLogoLight.webp" alt="Kizora" class="logo-dark" />
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#home">About Us</a></li>
+      <li><a href="../Services/services.html">Services</a></li>
+      <li><a href="../Contactpage/contact.html">Contact Us</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+      <span class="toggle-track">
+        <span class="toggle-thumb">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19v2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19 12h2.5M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+      </span>
+    </button>
+
+    <!-- Hamburger Button -->
+    <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span class="hamburger-line line-top"></span>
+      <span class="hamburger-line line-middle"></span>
+      <span class="hamburger-line line-bottom"></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ MOBILE MENU OVERLAY ============ -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <div class="mobile-menu-container">
+    <ul class="mobile-nav-links">
+      <li style="--stagger-idx: 1"><a href="#home" class="active">Home</a></li>
+      <li style="--stagger-idx: 2"><a href="#home">About Us</a></li>
+      <li style="--stagger-idx: 3"><a href="../Services/services.html">Services</a></li>
+      <li style="--stagger-idx: 4"><a href="../Contactpage/contact.html">Contact Us</a></li>
+      <li style="--stagger-idx: 5"><a href="#career">Career</a></li>
+      <li style="--stagger-idx: 6"><a href="#gallery">Event Gallery</a></li>
+    </ul>
+  </div>
+</div>
+  <!-- JavaScript -->
+
+<script src="script.js"></script>
+ </body>
+</header>

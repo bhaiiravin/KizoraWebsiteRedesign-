@@ -1,0 +1,8 @@
+{
+  "name": "kizora-careers-local-server",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "dev": "node --env-file=.env server.js"
+  }
+}
